@@ -21,9 +21,12 @@ ARG PORT
 # Превращаем аргумент в переменную окружения, чтобы она была доступна внутри контейнера
 ENV PORT=${PORT}
 
-# Устанавливаем Poetry
-RUN pip install poetry
-RUN pip install gunicorn
+
+# Установите Poetry
+RUN pip install poetry -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip install gunicorn -i https://pypi.tuna.tsinghua.edu.cn/simple
+# Проверьте установку
+RUN poetry --version
 # Устанавливаем зависимости проекта без создания виртуального окружения
 RUN poetry config virtualenvs.create false
 RUN poetry install --no-root -v

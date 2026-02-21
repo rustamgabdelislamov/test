@@ -6,13 +6,17 @@ authors = [
     {name = "Rustam Gabdelislamov",email = "rustamgabdelislamov911@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12, <4.0"
 dependencies = [
     "fastapi (>=0.129.0,<0.130.0)",
     "uvicorn (>=0.41.0,<0.42.0)"
 ]
 
+[[tool.poetry.source]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
